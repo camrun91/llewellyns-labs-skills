@@ -11,7 +11,7 @@ Designed to run cleanly alongside [`t3-pstack`](https://github.com/poteto/pstack
 - **Safe team & client defaults:** `full-stop` stops at a green, reviewed, unmerged PR with immediate `WIP:`/draft protection on pushback. `full-send` refuses to bypass required human approvals.
 - **Hardened CI & bot watching:** `babysit-pr` and `scripts/pr-wait` support Greptile, Devin Review, Macroscope, and CodeRabbit, guard bot detection against human logins, fail fast on failed bot checks, reload required checks on base retarget, and resolve check-free repos cleanly under `--until green`.
 - **Real-world repo hygiene:** Honors non-`main` target bases (`beta`, `feature/*`), Conventional Commit PR/commit linters, Jira issue linking, protected/generated files, and `/deslop`.
-- **Multi-harness install:** Compatible with `npx skills add` and includes `./install.sh` for `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, and `~/.gemini/config/skills`.
+- **Multi-harness one-command install:** `./install.sh` installs all 15 Llewellyn's Labs skills plus 12 curated first-party ecosystem skills (from `ecosystem-skills.txt`) into `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, and `~/.gemini/config/skills`.
 
 ## Skills
 
@@ -23,6 +23,7 @@ Designed to run cleanly alongside [`t3-pstack`](https://github.com/poteto/pstack
 | `full-send` | "full send" | Same as `full-stop`, plus auto-merge only when explicitly authorized and human review gates allow it. |
 | `jira-to-pr` | "jira to pr" / paste a Jira ticket | Fetches the Jira ticket via MCP, validates reproduction and repo ownership first, then executes through `full-stop` with ticket conventions. |
 | `sdk-parity` | "sdk parity" | Coordinates feature, localization, and docs parity across multi-platform SDK repos (Swift, Kotlin, React, React Native/Expo, JS) with isolated worktrees, feature-branch targeting, and generated-file guardrails. |
+| `mobile-verify` | "verify on simulator" / "mobile verify" | Verifies UI, light/dark mode, phone/tablet layouts, and real states via T3 Code's `device_*` and `preview_*` tools instead of mocked unit tests. |
 | `foundry-deploy` | "deploy to foundry" | Safely syncs Foundry VTT modules over SSH/rsync with pre-flight branch/HEAD/`module.json` checks, `--dry-run`, dev exclusions, and post-deploy verification. |
 
 ### Multi-Provider Code Review
@@ -43,6 +44,17 @@ Designed to run cleanly alongside [`t3-pstack`](https://github.com/poteto/pstack
 | `modernize` | "modernize" | Rebases an aging PR onto its real target base and honestly judges `MODERNIZE`, `REWORK`, or `CLOSE`. |
 | `catch-up` | "catch up" | Triages stale threads against live GitHub/Jira: drops and settles obsolete work, or modernizes active work with a 15-second ELI5. |
 | `takeover` | "take over" | Finishes someone else's PR, branch, or T3 agent thread while preserving Git authorship and co-author credit. |
+
+### Curated First-Party Ecosystem Skills (`ecosystem-skills.txt`)
+
+Installed automatically by `./install.sh` via shallow sparse checkouts into `~/.local/share/llewellyns-labs-skills/upstream/` (skip with `--local-only`, refresh with `--update`):
+
+| Upstream Repo | Skills Included |
+|---|---|
+| [`zuplo/tools`](https://github.com/zuplo/tools) | `zudoku-guide` |
+| [`expo/skills`](https://github.com/expo/skills) | `expo-native-ui`, `expo-module`, `expo-dev-client`, `expo-ui`, `expo-upgrade` |
+| [`callstackincubator/agent-skills`](https://github.com/callstackincubator/agent-skills) | `react-native-best-practices`, `create-react-native-library`, `react-native-testing` |
+| [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) | `react-best-practices`, `composition-patterns`, `react-native-skills` |
 
 ## Working Alongside `t3-pstack` (`poteto-mode`)
 
@@ -73,21 +85,23 @@ Install the full suite so skill-to-skill references resolve cleanly:
 
 ## Install
 
-### Option 1: Multi-harness symlink installer (recommended)
+### Option 1: Multi-harness one-command installer (recommended)
 
-Symlinks all 14 skills into `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, and `~/.gemini/config/skills` without clobbering existing skills:
+Installs all 15 Llewellyn's Labs skills and all 12 curated ecosystem skills from `ecosystem-skills.txt` into `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, and `~/.gemini/config/skills` without clobbering existing skills:
 
 ```bash
 git clone https://github.com/camrun91/llewellyns-labs-skills.git
 cd llewellyns-labs-skills
-./install.sh --dry-run   # preview symlinks
-./install.sh             # install symlinks
+./install.sh --dry-run   # preview what will be fetched and linked
+./install.sh             # install all 27 skills across all harnesses
 ```
 
-Uninstall cleanly anytime:
+Useful flags:
 
 ```bash
-./install.sh --uninstall
+./install.sh --local-only  # install only this repo's 15 skills
+./install.sh --update      # pull latest upstream ecosystem skills
+./install.sh --uninstall   # remove all symlinks managed by this installer
 ```
 
 ### Option 2: `skills.sh` CLI

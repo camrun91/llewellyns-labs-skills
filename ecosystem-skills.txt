@@ -1,0 +1,23 @@
+# First-party ecosystem skills installed alongside Llewellyn's Labs Skills.
+# Format: <owner/repo> <branch> <path-to-skill-dir>
+# Comments and blank lines are ignored. Edit this list to add or remove packs.
+
+# Zudoku developer portal & MDX documentation
+zuplo/tools main skills/zudoku-guide
+
+# Expo & React Native native modules, UI, and upgrades
+expo/skills main plugins/expo/skills/expo-native-ui
+expo/skills main plugins/expo/skills/expo-module
+expo/skills main plugins/expo/skills/expo-dev-client
+expo/skills main plugins/expo/skills/expo-ui
+expo/skills main plugins/expo/skills/expo-upgrade
+
+# Callstack React Native library & testing best practices
+callstackincubator/agent-skills main skills/react-native-best-practices
+callstackincubator/agent-skills main skills/create-react-native-library
+callstackincubator/agent-skills main plugins/vendored/.agents/skills/react-native-testing
+
+# Vercel React & React Native patterns
+vercel-labs/agent-skills main skills/react-best-practices
+vercel-labs/agent-skills main skills/composition-patterns
+vercel-labs/agent-skills main skills/react-native-skills
