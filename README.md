@@ -11,7 +11,7 @@ Designed to run cleanly alongside [`t3-pstack`](https://github.com/poteto/pstack
 - **Safe team & client defaults:** `full-stop` stops at a green, reviewed, unmerged PR with immediate `WIP:`/draft protection on pushback. `full-send` refuses to bypass required human approvals.
 - **Hardened CI & bot watching:** `babysit-pr` and `scripts/pr-wait` support Greptile, Devin Review, Macroscope, and CodeRabbit, guard bot detection against human logins, fail fast on failed bot checks, reload required checks on base retarget, and resolve check-free repos cleanly under `--until green`.
 - **Real-world repo hygiene:** Honors non-`main` target bases (`beta`, `feature/*`), Conventional Commit PR/commit linters, Jira issue linking, protected/generated files, and `/deslop`.
-- **Multi-harness one-command install:** `./install.sh` installs all 15 Llewellyn's Labs skills plus 12 curated first-party ecosystem skills (from `ecosystem-skills.txt`) into `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, and `~/.gemini/config/skills`.
+- **Multi-harness one-command install:** `./install.sh` installs all 15 Llewellyn's Labs skills plus 12 curated first-party ecosystem skills (from `ecosystem-skills.txt`) into `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.cursor/skills`, and `~/.gemini/config/skills`.
 
 ## Skills
 
@@ -87,7 +87,7 @@ Install the full suite so skill-to-skill references resolve cleanly:
 
 ### Option 1: Multi-harness one-command installer (recommended)
 
-Installs all 15 Llewellyn's Labs skills and all 12 curated ecosystem skills from `ecosystem-skills.txt` into `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, and `~/.gemini/config/skills` without clobbering existing skills:
+Installs all 15 Llewellyn's Labs skills and all 12 curated ecosystem skills from `ecosystem-skills.txt` into `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, `~/.cursor/skills`, and `~/.gemini/config/skills` without clobbering existing skills:
 
 ```bash
 git clone https://github.com/camrun91/llewellyns-labs-skills.git

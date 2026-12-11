@@ -11,6 +11,7 @@ TARGETS=(
   "$HOME/.agents/skills"
   "$HOME/.claude/skills"
   "$HOME/.codex/skills"
+  "$HOME/.cursor/skills"
   "$HOME/.gemini/config/skills"
 )
 
@@ -36,6 +37,7 @@ skills listed in ecosystem-skills.txt into:
   - ~/.agents/skills
   - ~/.claude/skills
   - ~/.codex/skills
+  - ~/.cursor/skills
   - ~/.gemini/config/skills
 
 Options:
