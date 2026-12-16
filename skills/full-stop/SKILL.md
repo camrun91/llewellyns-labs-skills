@@ -54,12 +54,17 @@ PR as WIP immediately before you investigate, edit code, or reply:
    disable auto-merge, and warn the user that the PR is still mergeable.
 
 Report when you mark the PR as WIP or ready again. Keep the PR in draft with
-the `WIP:` prefix while you discuss or iterate. When the pushback is resolved
-and the updated commits are pushed, remove the `WIP:` prefix and mark the PR
-ready for review (`gh pr ready` or your PR tool's ready action) so CI and
-review bots run on the new head before you stop at the gate. If you hand back
-with an open question or unresolved pushback, leave the PR as a draft with the
-`WIP:` prefix.
+the `WIP:` prefix while you discuss or iterate. For any non-trivial behavior,
+logic, or architectural change triggered by pushback or PR review comments,
+re-enter `poteto-mode` and delegate the code edit via `delegate_task` per
+`~/.config/t3-pstack/models.md` (with cross-family independent re-review)
+rather than having the parent watcher freelance the fix in-thread; keep only
+mechanical tweaks in-thread. When the pushback is resolved and the updated
+commits are pushed, remove the `WIP:` prefix and mark the PR ready for review
+(`gh pr ready` or your PR tool's ready action) so CI and review bots run on
+the new head before you stop at the gate. If you hand back with an open
+question or unresolved pushback, leave the PR as a draft with the `WIP:`
+prefix.
 
 ## Stop at the gate
 

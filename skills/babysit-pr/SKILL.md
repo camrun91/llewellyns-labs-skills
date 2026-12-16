@@ -84,6 +84,24 @@ before changing code. Fix real findings and CI failures, distinguish
 repository failures from infrastructure flakes, and reply with a written reason
 when dismissing false positives.
 
+### Who makes the fix on a PR wake
+
+The parent thread owns the PR lifecycle (`watch_pull_request`, triaging
+comments, posting replies via `leaving-pr-comments`, and pushing). Do **not**
+let the parent silently take over substantive code changes just because it
+received the PR wake:
+
+- **Mechanical / trivial only → fix in-thread:** formatting/Prettier, lint
+  nits, typos, minor doc wording tweaks, lockfile/snapshot regeneration, or
+  dismissing false positives.
+- **Any behavior, logic, API, failing-test, or substantive reviewer fix →
+  re-enter `poteto-mode` and delegate per `~/.config/t3-pstack/models.md`:**
+  call `orchestrator_capabilities` if needed, delegate the implementation fix
+  via `delegate_task` to the configured role (`bug-fix` or
+  `feature, refactoring`), prove the fix, and run a cross-family independent
+  review on the behavior change before pushing. Then push from the parent
+  thread and resume `watch_pull_request`.
+
 Watch for repo-specific CI gates — for example `Check PR Title`,
 `Lint Commit Messages`, `Check Public API`, `Check Protected Localization Files`,
 `Locale parity`, and `Run Tests with Coverage` — and fix them at the root
