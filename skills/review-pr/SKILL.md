@@ -38,10 +38,16 @@ In T3 Code, call `orchestrator_capabilities` once per thread and read
 2. Always include `antigravity/gemini-4-neon` (at its `thought_level` in
    `models.md`) and at least two distinct model families.
 3. Launch read-only `delegate_task` children in parallel (`role: "review"`,
-   `mode: "async"`, fresh `clientRequestId` per reviewer). If `cursor/grok-4.7`
-   returns `resource_exhausted`, retry `cursor/grok-4.6` once or mark Grok
-   unavailable and proceed with the remaining healthy providers.
-4. Give each reviewer the PR URL, base/head SHAs, diff command, repo review
+   `mode: "async"`, fresh `clientRequestId` per reviewer). If a delegate drops
+   or returns a transient error (`resource_exhausted`, dropped connection),
+   retry it once automatically (falling back from `cursor/grok-4.7` to
+   `cursor/grok-4.6` on quota errors) or mark that provider unavailable and
+   proceed with the remaining healthy providers.
+4. **Stay quiet until the panel settles:** Do not post partial 1-of-4 or
+   2-of-4 progress messages as individual delegates finish. Wait for all
+   running reviewers to return (unless a provider failure blocks quorum), then
+   verify findings and send one combined verdict.
+5. Give each reviewer the PR URL, base/head SHAs, diff command, repo review
    rules, and this focus:
    - Real bugs, regressions, security/privacy leaks, broken callers, public API
      breaks, localization/guardrail violations, and mismatch with PR intent.
@@ -72,8 +78,9 @@ Present a concise summary to the user:
 - **Optional follow-ups:** clearly separated, non-blocking items.
 - **Dispatch ledger:** which models ran (and any that were unavailable).
 
-**Do not post a GitHub review or comment until the user confirms** (unless the
-user explicitly asked you to post the review in their prompt). When posting:
+**Do not post a GitHub review or comment until the user confirms**, unless the
+user explicitly asked to post in their prompt (for example `"$review-pr 545 and post"`
+or `"$review-pr 545 and approve if clean"`). When posting:
 
 - Use [leaving-pr-comments](../leaving-pr-comments/SKILL.md) with multi-model
   attribution on behalf of the active GitHub user.

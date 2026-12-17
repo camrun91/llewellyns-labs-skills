@@ -10,14 +10,18 @@ and merge. Never merge it. This is the default autonomous PR workflow for team,
 client, and external OSS repos.
 
 Read [full-send](../full-send/SKILL.md) and follow its workflow, proof rules,
-cross-family review, `/deslop`, filing, and babysitting steps. An explicit
-"full stop" (or "take it all the way to a submitted/ready PR") request
-authorizes that work without a separate "full send" request. That includes
-full-send's testing permission. A "full stop" request is the permission for the
-test methods Proof needs, even when a project file says to ask first, for
-example before computer use, simulators (`device_*`), or browser checks
-(`preview_*`). Use those methods directly. Its merge permission does not apply.
-The overrides below take precedence.
+cross-family review, `/deslop`, filing, and babysitting steps. **Default to
+`poteto-mode` and issue validation:** when the user triggers `full-stop` on a
+Jira ticket, GitHub issue, or task, validate the ticket/issue against the live
+codebase first and run the implementation and cross-family review through
+`poteto-mode` (`~/.config/t3-pstack/models.md`) without requiring the user to
+name `$poteto-mode` separately. An explicit "full stop" (or "take it all the
+way to a submitted/ready PR") request authorizes that work without a separate
+"full send" request. That includes full-send's testing permission. A "full
+stop" request is the permission for the test methods Proof needs, even when a
+project file says to ask first, for example before computer use, simulators
+(`device_*`), or browser checks (`preview_*`). Use those methods directly. Its
+merge permission does not apply. The overrides below take precedence.
 
 ## No merging
 
@@ -36,8 +40,18 @@ cannot prevent automatic merging, report the blocker before proceeding.
   repo's default branch). Never retarget a PR to `main` unless asked.
 - If the task came from a Jira ticket, preserve the ticket key and link
   in the PR title/description per the repo's conventions.
-- Do not request or re-request review from human teammates unless the user
-  asked you to (they will review the handoff or tell you who to ping).
+- **Initial review requests stay manual:** Do not request review from human
+  teammates on a brand-new PR unless the user asked you to (they will review
+  the handoff or tell you who to ping).
+- **Auto-re-request after addressing `CHANGES_REQUESTED`:** If a human reviewer
+  has already reviewed the PR with `CHANGES_REQUESTED`, automatically
+  re-request their review (for example `gh pr edit <n> --add-reviewer <login>`)
+  once every blocking comment is fixed, pushed, replied to, and CI is green on
+  the new head.
+- **Pause before filing a knowingly red PR:** If a new check or validation rule
+  you are adding fails on existing repository or upstream-managed data, pause
+  and ask the user whether existing items should warn vs. fail or be fixed
+  upstream before opening a permanently red PR.
 
 ## WIP on pushback
 

@@ -117,7 +117,16 @@ If a review bot leaves feedback you believe is not worth addressing, reply with
 a written reason and resolve the comment. Use the `leaving-pr-comments` skill
 for every comment posted on the user's behalf.
 
-Screenshots and videos help as well, when you have a way to upload them.
+When a human reviewer previously submitted `CHANGES_REQUESTED` and you have
+fixed, pushed, replied to, and verified green CI for every blocking thread they
+raised, automatically re-request their review (`gh pr edit <n> --add-reviewer <login>`
+or the REST review-request endpoint) so the PR does not sit stuck on "Changes
+requested". Do not add brand-new human reviewers who were never on the PR
+unless the user asks.
+
+Screenshots and videos help as well — when you capture visual proof for an
+active PR (or when requested in a PR thread), attach or embed it directly on
+the PR (description or comment) rather than leaving local paths only in chat.
 
 Keep the PR at the size the user's goal needs. Review loops tend to grow a
 PR one cheap-looking fix at a time. Fix real bugs in the intended case.

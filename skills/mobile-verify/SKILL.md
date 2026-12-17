@@ -49,6 +49,9 @@ Cover only the states the change can affect — skip unrelated surfaces:
 
 - Keep temporary screenshot artifacts organized and avoid committing
   unrequested binary captures into the repository.
+- **Attach proof to active PRs:** When screenshots or recordings are captured
+  for an open PR (or requested in a PR thread), upload/embed them directly in
+  the PR description or a PR comment (not just `/tmp/...` paths in chat).
 - In your report (or PR `## Verification` section via [file-pr](../file-pr/SKILL.md)),
   state:
   - Which device/simulator or browser viewport ran.

@@ -45,8 +45,10 @@ GOOD
 
 Include a brief Verification section stating how you proved the change (repro
 command output, temporary test run before cleanup, scenario run, or
-before/after captures). When no permanent test cleared the repo's bar, write
-`Tests kept: none` and show the proof instead.
+before/after captures). When screenshots or recordings were captured for the
+PR, embed them directly in the PR description (or a follow-up PR comment) rather
+than leaving local paths only in chat. When no permanent test cleared the repo's
+bar, write `Tests kept: none` and show the proof instead.
 
 End the description with the model name and harness that made the changes, for
 example `Created with <model> in <harness>.` Include subagent models that wrote
